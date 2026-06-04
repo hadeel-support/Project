@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مساحة وعي — هديل سامي</title>
+  <meta name="description" content="أساعدك تفهم نفسك وتحوّل قلقك إلى خطوة. برنامج تحول نفسي مبني على علم النفس العصبي والـ CBT بالعربية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sage: #1D9E75;
+      --sage-dark: #0F6E56;
+      --sage-light: #9FE1CB;
+      --sage-pale: #E1F5EE;
+      --cream: #FAF8F3;
+      --ink: #1A1A1A;
+      --ink-mid: #3D3D3D;
+      --ink-soft: #6B6B6B;
+      --ink-pale: #A8A8A8;
+      --border: rgba(0,0,0,0.08);
+      --border-soft: rgba(0,0,0,0.05);
+      --amber: #F5A623;
+      --amber-pale: #FAEEDA;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+      direction: rtl;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(250,248,243,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav-logo { font-family: 'Amiri', serif; font-size: 1.4rem; font-weight: 700; color: var(--ink); letter-spacing: 0.02em; }
+    .nav-logo span { color: var(--sage); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.875rem; color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--sage); }
+    .nav-cta {
+      background: var(--sage); color: #fff; border: none; cursor: pointer;
+      padding: 0.55rem 1.25rem; border-radius: 100px;
+      font-family: 'Tajawal', sans-serif; font-size: 0.875rem; font-weight: 500;
+      transition: background 0.2s, transform 0.15s;
+      text-decoration: none; display: inline-block;
+    }
+    .nav-cta:hover { background: var(--sage-dark); transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 7rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 85% 20%, rgba(29,158,117,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 10% 80%, rgba(159,225,203,0.12) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0; opacity: 0.03;
+      background-image:
+        linear-gradient(var(--ink) 1px, transparent 1px),
+        linear-gradient(90deg, var(--ink) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 780px; margin: auto; text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--sage-pale); color: var(--sage-dark);
+      border: 1px solid rgba(29,158,117,0.2);
+      padding: 0.4rem 1rem; border-radius: 100px;
+      font-size: 0.8rem; font-weight: 500; margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge::before { content: '✦'; font-size: 0.7rem; }
+    .hero-headline {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 700; line-height: 1.3;
+      color: var(--ink); margin-bottom: 1rem;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .hero-headline em {
+      font-style: normal; color: var(--sage);
+      border-bottom: 3px solid var(--sage-light);
+    }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--ink-soft); line-height: 1.85;
+      max-width: 560px; margin: 0 auto 2.5rem;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-quote {
+      font-family: 'Amiri', serif; font-style: italic;
+      font-size: 1.05rem; color: var(--ink-mid);
+      padding: 1rem 1.5rem; border-right: 3px solid var(--sage);
+      background: rgba(29,158,117,0.04); border-radius: 0 8px 8px 0;
+      max-width: 600px; margin: 0 auto 2.5rem; text-align: right;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .hero-buttons {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .btn-primary {
+      background: var(--sage); color: #fff; border: none; cursor: pointer;
+      padding: 0.85rem 2rem; border-radius: 100px;
+      font-family: 'Tajawal', sans-serif; font-size: 1rem; font-weight: 500;
+      transition: all 0.2s; text-decoration: none; display: inline-block;
+      box-shadow: 0 4px 20px rgba(29,158,117,0.3);
+    }
+    .btn-primary:hover { background: var(--sage-dark); transform: translateY(-2px); box-shadow: 0 6px 28px rgba(29,158,117,0.4); }
+    .btn-ghost {
+      background: transparent; color: var(--ink-mid);
+      border: 1.5px solid var(--border); cursor: pointer;
+      padding: 0.85rem 2rem; border-radius: 100px;
+      font-family: 'Tajawal', sans-serif; font-size: 1rem; font-weight: 500;
+      transition: all 0.2s; text-decoration: none; display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--sage); color: var(--sage); }
+    .hero-stats {
+      display: flex; gap: 2.5rem; justify-content: center; margin-top: 3.5rem; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.5s ease both;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat-num { font-size: 1.8rem; font-weight: 900; color: var(--ink); line-height: 1; }
+    .hero-stat-num span { color: var(--sage); }
+    .hero-stat-lbl { font-size: 0.8rem; color: var(--ink-soft); margin-top: 4px; }
+
+    /* ─── SECTION WRAPPER ─── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1000px; margin: auto; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--sage);
+      margin-bottom: 1rem;
+    }
+    .section-label::before { content: ''; display: block; width: 24px; height: 2px; background: var(--sage); }
+    .section-title {
+      font-family: 'Amiri', serif; font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 700; color: var(--ink); line-height: 1.4; margin-bottom: 1rem;
+    }
+    .section-sub { font-size: 1rem; color: var(--ink-soft); line-height: 1.8; max-width: 600px; }
+
+    /* ─── PROBLEM ─── */
+    .problem { background: var(--ink); color: #fff; }
+    .problem .section-label { color: var(--sage-light); }
+    .problem .section-label::before { background: var(--sage-light); }
+    .problem .section-title { color: #fff; }
+    .problem .section-sub { color: rgba(255,255,255,0.6); }
+    .problem-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5px; margin-top: 3rem; background: rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden; }
+    .problem-step {
+      background: var(--ink); padding: 2rem 1.5rem;
+      transition: background 0.3s;
+    }
+    .problem-step:hover { background: rgba(29,158,117,0.1); }
+    .problem-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .problem-step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff; }
+    .problem-step p { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .problem-quote {
+      margin-top: 3rem; padding: 1.75rem 2rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-right: 3px solid var(--sage);
+      border-radius: 0 12px 12px 0;
+      background: rgba(29,158,117,0.06);
+    }
+    .problem-quote p { font-family: 'Amiri', serif; font-style: italic; font-size: 1.1rem; color: rgba(255,255,255,0.85); line-height: 1.9; }
+    .problem-quote cite { font-size: 0.8rem; color: var(--sage-light); margin-top: 0.75rem; display: block; font-style: normal; }
+
+    /* ─── SOLUTION ─── */
+    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+    .service-card {
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem;
+      transition: all 0.3s; position: relative; overflow: hidden;
+      background: #fff;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; right: 0;
+      width: 80px; height: 80px;
+      background: radial-gradient(circle, rgba(29,158,117,0.1) 0%, transparent 70%);
+    }
+    .service-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.08); transform: translateY(-3px); }
+    .service-card.featured { border-color: var(--sage); background: linear-gradient(135deg, #fff 0%, var(--sage-pale) 100%); }
+    .service-badge { font-size: 0.75rem; font-weight: 500; color: var(--sage); background: var(--sage-pale); padding: 3px 10px; border-radius: 100px; display: inline-block; margin-bottom: 1rem; }
+    .service-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .service-card .price { font-size: 2rem; font-weight: 900; color: var(--sage); line-height: 1; margin: 0.75rem 0; }
+    .service-card .price span { font-size: 1rem; font-weight: 400; color: var(--ink-soft); }
+    .service-card p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.7; }
+    .service-features { list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 6px; }
+    .service-features li { font-size: 0.875rem; color: var(--ink-mid); display: flex; align-items: flex-start; gap: 8px; }
+    .service-features li::before { content: '✓'; color: var(--sage); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+    /* ─── MARKET / STATS ─── */
+    .market { background: linear-gradient(180deg, #fff 0%, var(--cream) 100%); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 3rem; }
+    .stat-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.5rem 1rem; text-align: center;
+      transition: box-shadow 0.2s;
+    }
+    .stat-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+    .stat-card .num { font-size: 1.8rem; font-weight: 900; color: var(--ink); line-height: 1; }
+    .stat-card .lbl { font-size: 0.8rem; color: var(--ink-soft); margin-top: 6px; line-height: 1.4; }
+    .stat-card .src { font-size: 0.7rem; color: var(--ink-pale); margin-top: 4px; }
+    .target-box {
+      margin-top: 2rem; padding: 1.5rem 2rem;
+      background: var(--sage-pale); border-radius: 14px;
+      border: 1px solid rgba(29,158,117,0.2);
+    }
+    .target-box h4 { font-size: 0.9rem; font-weight: 700; color: var(--sage-dark); margin-bottom: 0.5rem; }
+    .target-box p { font-size: 0.9rem; color: var(--ink-mid); line-height: 1.75; }
+
+    /* ─── FINANCIAL MODEL ─── */
+    .financial { background: #fff; }
+    .fin-tabs { display: flex; gap: 4px; margin-bottom: 2rem; background: var(--cream); padding: 4px; border-radius: 10px; width: fit-content; }
+    .fin-tab {
+      padding: 0.5rem 1.25rem; border-radius: 7px; font-size: 0.875rem;
+      font-weight: 500; cursor: pointer; border: none; background: transparent;
+      color: var(--ink-soft); font-family: 'Tajawal', sans-serif;
+      transition: all 0.2s;
+    }
+    .fin-tab.active { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+    .fin-panel { display: none; }
+    .fin-panel.active { display: block; }
+    .fin-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .fin-table th { text-align: right; padding: 10px 12px; font-size: 0.78rem; font-weight: 500; color: var(--ink-soft); border-bottom: 2px solid var(--border); background: var(--cream); }
+    .fin-table td { padding: 11px 12px; border-bottom: 1px solid var(--border-soft); color: var(--ink-mid); }
+    .fin-table td:first-child { font-weight: 500; color: var(--ink); }
+    .fin-table tr:hover td { background: var(--cream); }
+    .fin-table .total td { font-weight: 700; color: var(--ink); border-top: 2px solid var(--border); background: var(--sage-pale); }
+    .fin-table .pos { color: var(--sage-dark); font-weight: 600; }
+    .fin-table .neg { color: #c0392b; }
+    .fin-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    .fin-card { background: var(--cream); border-radius: 12px; padding: 1.25rem; text-align: center; }
+    .fin-card .fc-num { font-size: 1.6rem; font-weight: 900; color: var(--sage); }
+    .fin-card .fc-lbl { font-size: 0.8rem; color: var(--ink-soft); margin-top: 4px; }
+    .fin-note { font-size: 0.8rem; color: var(--ink-pale); margin-top: 1rem; line-height: 1.6; }
+    .assumption-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    .assumption-item { background: var(--cream); border-radius: 10px; padding: 1rem 1.25rem; }
+    .assumption-item .a-label { font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 4px; }
+    .assumption-item .a-val { font-size: 1rem; font-weight: 700; color: var(--ink); }
+
+    /* ─── COMPETITORS ─── */
+    .competitors { background: var(--cream); }
+    .comp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 2.5rem; }
+    .comp-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.25rem 1.5rem;
+      transition: box-shadow 0.2s;
+    }
+    .comp-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .comp-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .comp-gap { font-size: 0.82rem; color: #c0392b; margin-bottom: 4px; }
+    .comp-edge { font-size: 0.82rem; color: var(--sage-dark); font-weight: 500; }
+    .comp-edge::before { content: '↗ '; }
+
+    /* ─── UNIQUE VALUE ─── */
+    .unique-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
+    .unique-card {
+      padding: 1.5rem; border-radius: 14px;
+      border: 1px solid var(--border); background: #fff;
+      transition: all 0.25s;
+    }
+    .unique-card:hover { border-color: var(--sage); box-shadow: 0 4px 20px rgba(29,158,117,0.1); }
+    .unique-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .unique-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .unique-card p { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.7; }
+
+    /* ─── MARKETING ─── */
+    .marketing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
+    .mkt-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.5rem;
+      transition: all 0.25s;
+    }
+    .mkt-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); transform: translateY(-2px); }
+    .mkt-card .mkt-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .mkt-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .mkt-card p { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.7; }
+    .mkt-card .mkt-tag { display: inline-block; margin-top: 8px; font-size: 0.75rem; color: var(--sage-dark); background: var(--sage-pale); padding: 2px 8px; border-radius: 100px; }
+
+    /* ─── VISION ─── */
+    .vision { background: linear-gradient(180deg, var(--cream) 0%, #fff 100%); }
+    .timeline { margin-top: 3rem; position: relative; }
+    .timeline::before { content: ''; position: absolute; right: 15px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--sage), var(--sage-pale)); }
+    .tl-item { display: flex; gap: 2rem; margin-bottom: 2.5rem; }
+    .tl-dot {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--sage); display: flex; align-items: center;
+      justify-content: center; font-size: 0.8rem; font-weight: 700;
+      color: #fff; flex-shrink: 0; position: relative; z-index: 1;
+    }
+    .tl-content { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem 1.5rem; flex: 1; }
+    .tl-content h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .tl-content p { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.7; }
+    .tl-period { font-size: 0.78rem; color: var(--sage); font-weight: 500; margin-bottom: 4px; }
+
+    /* ─── FOUNDER ─── */
+    .founder-section { background: var(--ink); color: #fff; }
+    .founder-section .section-title { color: #fff; }
+    .founder-grid { display: grid; grid-template-columns: auto 1fr; gap: 3rem; align-items: center; margin-top: 3rem; }
+    .founder-avatar {
+      width: 120px; height: 120px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage-light), var(--sage));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Amiri', serif; font-size: 2.5rem; font-weight: 700;
+      color: #fff; flex-shrink: 0;
+    }
+    .founder-bio p { font-size: 0.95rem; color: rgba(255,255,255,0.7); line-height: 1.85; }
+    .founder-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; }
+    .founder-tag { font-size: 0.8rem; padding: 4px 12px; border-radius: 100px; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.75); }
+    .founder-tag.green { background: rgba(29,158,117,0.2); color: var(--sage-light); }
+
+    /* ─── CTA ─── */
+    .cta-section { text-align: center; padding: 6rem 2rem; background: var(--cream); }
+    .cta-section .section-title { margin: 0 auto 1rem; }
+    .cta-section .section-sub { margin: 0 auto 2.5rem; }
+    .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink); color: rgba(255,255,255,0.5);
+      padding: 2rem; text-align: center; font-size: 0.85rem;
+    }
+    footer a { color: var(--sage-light); text-decoration: none; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 0.875rem 1.25rem; }
+      .nav-links { display: none; }
+      section { padding: 3.5rem 1.25rem; }
+      .problem-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .fin-cards { grid-template-columns: 1fr 1fr; }
+      .comp-grid { grid-template-columns: 1fr; }
+      .unique-grid { grid-template-columns: 1fr; }
+      .marketing-grid { grid-template-columns: 1fr; }
+      .founder-grid { grid-template-columns: 1fr; text-align: center; }
+      .founder-tags { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">مساحة <span>وعي</span></div>
+  <ul class="nav-links">
+    <li><a href="#problem">المشكلة</a></li>
+    <li><a href="#solution">الخدمات</a></li>
+    <li><a href="#financial">النموذج المالي</a></li>
+    <li><a href="#vision">الرؤية</a></li>
+  </ul>
+  <a href="https://hadeel-sami.zaher.io/product/self-awareness-session" class="nav-cta" target="_blank" rel="noopener">ابدأ الآن</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">برنامج التحول النفسي للناطقين بالعربية</div>
+    <h1 class="hero-headline">
+      تعرف ما تريده<br>
+      لكنك <em>لا تستطيع التحرك</em>؟
+    </h1>
+    <p class="hero-sub">
+      المشكلة ليست قلة الانضباط. المشكلة أنك لم تفهم بعد ما الذي يوقفك.
+      هديل سامي — طبيبة صيدلانية ومتخصصة في علم النفس الإكلينيكي — تساعدك تفهم نفسك وتتحول من الشلل إلى التنفيذ المستدام.
+    </p>
+    <div class="hero-quote">
+      "أساعدك تفهم نفسك وتحوّل قلقك إلى خطوة... لتصل إلى إنجاز حقيقي يناسبك أنت"
+    </div>
+    <div class="hero-buttons">
+      <a href="https://hadeel-sami.zaher.io/product/change-start-program" class="btn-primary" target="_blank" rel="noopener">اكتشف البرنامج</a>
+      <a href="#financial" class="btn-ghost">النموذج الاستثماري</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span>+</span>500</div>
+        <div class="hero-stat-lbl">حضروا الورشات</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span>+</span>50</div>
+        <div class="hero-stat-lbl">عميل محقق</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span>+</span>10</div>
+        <div class="hero-stat-lbl">منتجات رقمية</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num"><span>+</span>10</div>
+        <div class="hero-stat-lbl">ورشات عمل</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="container">
+    <div class="section-label reveal">المشكلة التي نحلها</div>
+    <h2 class="section-title reveal">كثير من الناس لديهم أهداف — لكنهم عالقون</h2>
+    <p class="section-sub reveal">يستهلكون محتوى التطوير الذاتي باستمرار، ومع ذلك يشعرون بالتشتت. السبب؟ لم يفهموا أنفسهم أولاً.</p>
+    <div class="problem-grid reveal">
+      <div class="problem-step">
+        <div class="problem-icon">🌀</div>
+        <h3>شلل القرار والتشتت</h3>
+        <p>يملك الشخص أهدافاً وخططاً وأدوات تخطيط، لكنه لا يستطيع التنفيذ أو الاستمرار — وهذا يخلق دوامة من الإحباط.</p>
+      </div>
+      <div class="problem-step">
+        <div class="problem-icon">🔍</div>
+        <h3>التشخيص الخاطئ</h3>
+        <p>يظن الشخص أن مشكلته هي قلة الانضباط أو ضعف الثقة بالنفس أو عدم القدرة على اتخاذ القرار. لكن هذا ليس الجذر.</p>
+      </div>
+      <div class="problem-step">
+        <div class="problem-icon">🧠</div>
+        <h3>الجذر الحقيقي</h3>
+        <p>عوائق نفسية وسلوكية غير مفهومة. عندما لا يفهم الشخص أنماطه، يزداد التوتر ويشعر بأنه عالق رغم كل محاولاته.</p>
+      </div>
+    </div>
+    <div class="problem-quote reveal">
+      <p>"المشكلة ليست أن الناس لا يعرفون ماذا يفعلون، بل أنهم لا يفهمون ما الذي يمنعهم من فعله."</p>
+      <cite>— هديل سامي، مؤسسة مساحة وعي</cite>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="container">
+    <div class="section-label reveal">الحل</div>
+    <h2 class="section-title reveal">أدوات وتجارب تعلّم تحوّل المعرفة النفسية إلى فهم عملي</h2>
+    <p class="section-sub reveal">مبنية على علم النفس العصبي، الوعي الذاتي، وCBT — بالعربية، بأسلوب إنساني ومبسّط.</p>
+    <div class="services-grid reveal">
+      <div class="service-card featured">
+        <div class="service-badge">الأكثر طلباً</div>
+        <h3>برنامج التحول — 30 يوماً</h3>
+        <div class="price">$250 <span>/ برنامج كامل</span></div>
+        <p>رحلة تحول منظمة تنقلك من الشلل النفسي إلى الوضوح والتنفيذ المستدام.</p>
+        <ul class="service-features">
+          <li>4 جلسات فردية مخصصة</li>
+          <li>أدوات تشخيص للأنماط السلوكية</li>
+          <li>خطة شخصية مبنية على حالتك</li>
+          <li>دعم مستمر طوال البرنامج</li>
+          <li>موارد وتمارين عملية</li>
+        </ul>
+        <a href="https://hadeel-sami.zaher.io/product/change-start-program" class="btn-primary" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:1.5rem;">اشترك في البرنامج</a>
+      </div>
+      <div class="service-card">
+        <div class="service-badge">نقطة البداية</div>
+        <h3>جلسة الوضوح — الفردية</h3>
+        <div class="price">جلسة <span>واحدة مكثفة</span></div>
+        <p>جلسة استشارية واحدة لتشخيص العائق الأساسي وبناء خارطة الطريق الخاصة بك.</p>
+        <ul class="service-features">
+          <li>تشخيص دقيق للعائق الجوهري</li>
+          <li>خارطة طريق واضحة وعملية</li>
+          <li>أدوات فورية للبدء</li>
+          <li>مناسبة لمن يريد البدء بخطوة أولى</li>
+        </ul>
+        <a href="https://hadeel-sami.zaher.io/product/self-awareness-session" class="btn-ghost" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:1.5rem;">احجز جلستك</a>
+      </div>
+    </div>
+    <div class="target-box reveal" style="background:#fff; border:1px solid var(--border); margin-top:0;">
+      <h4>🎯 قنوات التسويق</h4>
+      <p>
+        <strong>LinkedIn</strong> (القناة الرئيسية) — 3 منشورات أسبوعياً، أحد + ثلاثاء + خميس، بنية محددة: افتتاح استفزازي ← إطار علمي ← تجربة ← CTA ناعم &nbsp;|&nbsp;
+        <strong>موقع إلكتروني</strong> (هذه الصفحة) — محتوى ثابت، CTA مباشر &nbsp;|&nbsp;
+        <strong>النشرة البريدية</strong> — محتوى دعم عاطفي دوري، تحويل الجمهور لعملاء &nbsp;|&nbsp;
+        <strong>واتساب "مساحة وعي"</strong> — مجتمع دافئ، تواصل مباشر
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="market" id="market">
+  <div class="container">
+    <div class="section-label reveal">حجم السوق</div>
+    <h2 class="section-title reveal">سوق ضخم وفجوة لم تُملأ بعد</h2>
+    <p class="section-sub reveal">أرقام حقيقية من تقارير معتمدة — ليست تقديرات.</p>
+    <div class="stats-grid reveal">
+      <div class="stat-card">
+        <div class="num">411م</div>
+        <div class="lbl">ناطق بالعربية عالمياً</div>
+        <div class="src">Wikipedia 2024</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">$20.5B</div>
+        <div class="lbl">سوق الصحة النفسية في الشرق الأوسط 2025</div>
+        <div class="src">IMARC Group 2025</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">12.9%</div>
+        <div class="lbl">معدل النمو السنوي للكوتشنج الرقمي MEA</div>
+        <div class="src">Grand View Research 2025</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">45%</div>
+        <div class="lbl">انتشار القلق بين العاملين في المنطقة</div>
+        <div class="src">Frontiers Psychiatry 2024</div>
+      </div>
+    </div>
+    <div class="target-box reveal">
+      <h4>الفئة المستهدفة — من هو عميلنا بالضبط</h4>
+      <p>شخص طموح (25–45 سنة) يملك أهدافاً وخططاً لكنه يجد نفسه في دوامة التشتت وشلل القرار. يستهلك محتوى التطوير الذاتي باستمرار ولم يفهم بعد ما الذي يوقفه. يتحدث العربية ويبحث عن مرجعية علمية تناسب واقعه وثقافته. نشط رقمياً على LinkedIn (مصر +10م، الإمارات ~9م، السعودية، الأردن).</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCIAL MODEL -->
+<section class="financial" id="financial">
+  <div class="container">
+    <div class="section-label reveal">النموذج المالي</div>
+    <h2 class="section-title reveal">خارطة الإيرادات والنمو</h2>
+    <p class="section-sub reveal">ثلاثة سيناريوهات مبنية على معطيات واقعية — مؤشرات أداء قابلة للقياس.</p>
+
+    <div class="fin-tabs reveal">
+      <button class="fin-tab active" onclick="switchTab('conservative')">السيناريو المحافظ</button>
+      <button class="fin-tab" onclick="switchTab('base')">السيناريو الأساسي</button>
+      <button class="fin-tab" onclick="switchTab('optimistic')">السيناريو المتفائل</button>
+    </div>
+
+    <!-- CONSERVATIVE -->
+    <div class="fin-panel active" id="tab-conservative">
+      <div class="fin-cards">
+        <div class="fin-card">
+          <div class="fc-num">$9,000</div>
+          <div class="fc-lbl">إيرادات السنة الأولى</div>
+        </div>
+        <div class="fin-card">
+          <div class="fc-num">36</div>
+          <div class="fc-lbl">عميل سنوياً</div>
+        </div>
+        <div class="fin-card">
+          <div class="fc-num">~3</div>
+          <div class="fc-lbl">عملاء جدد / شهر</div>
+        </div>
+      </div>
+      <table class="fin-table">
+        <thead>
+          <tr>
+            <th>البند</th>
+            <th>الربع الأول</th>
+            <th>الربع الثاني</th>
+            <th>الربع الثالث</th>
+            <th>الربع الرابع</th>
+            <th>المجموع السنوي</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>برامج التحول ($250)</td>
+            <td>$1,500</td>
+            <td>$1,750</td>
+            <td>$2,000</td>
+            <td>$2,250</td>
+            <td class="pos">$7,500</td>
+          </tr>
+          <tr>
+            <td>جلسات الوضوح</td>
+            <td>$300</td>
+            <td>$400</td>
+            <td>$400</td>
+            <td>$400</td>
+            <td class="pos">$1,500</td>
+          </tr>
+          <tr>
+            <td>منتجات رقمية</td>
+            <td>$0</td>
+            <td>$100</td>
+            <td>$150</td>
+            <td>$200</td>
+            <td class="pos">$450</td>
+          </tr>
+          <tr class="total">
+            <td>إجمالي الإيرادات</td>
+            <td>$1,800</td>
+            <td>$2,250</td>
+            <td>$2,550</td>
+            <td>$2,850</td>
+            <td class="pos">$9,450</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="fin-note">* الافتراض: 3 عملاء جدد/شهر للبرنامج، جلستان وضوح/شهر، نمو تدريجي للمنتجات الرقمية</p>
+    </div>
+
+    <!-- BASE -->
+    <div class="fin-panel" id="tab-base">
+      <div class="fin-cards">
+        <div class="fin-card">
+          <div class="fc-num">$18,500</div>
+          <div class="fc-lbl">إيرادات السنة الأولى</div>
+        </div>
+        <div class="fin-card">
+          <div class="fc-num">60</div>
+          <div class="fc-lbl">عميل سنوياً</div>
+        </div>
+        <div class="fin-card">
+          <div class="fc-num">~5</div>
+          <div class="fc-lbl">عملاء جدد / شهر</div>
+        </div>
+      </div>
+      <table class="fin-table">
+        <thead>
+          <tr>
+            <th>البند</th>
+            <th>الربع الأول</th>
+            <th>الربع الثاني</th>
+            <th>الربع الثالث</th>
+            <th>الربع الرابع</th>
+            <th>المجموع السنوي</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>برامج التحول ($250)</td>
+            <td>$2,500</td>
+            <td>$3,500</td>
+            <td>$4,000</td>
+            <td>$5,000</td>
+            <td class="pos">$15,000</td>
+          </tr>
+          <tr>
+            <td>جلسات الوضوح</td>
+            <td>$500</td>
+            <td>$750</td>
+            <td>$900</td>
+            <td>$1,000</td>
+            <td class="pos">$3,150</td>
+          </tr>
+          <tr>
+            <td>منتجات رقمية</td>
+            <td>$50</td>
+            <td>$150</td>
+            <td>$300</td>
+            <td>$500</td>
+            <td class="pos">$1,000</td>
+          </tr>
+          <tr>
+            <td>ورشات جماعية</td>
+            <td>$0</td>
+            <td>$500</td>
+            <td>$750</td>
+            <td>$750</td>
+            <td class="pos">$2,000</td>
+          </tr>
+          <tr class="total">
+            <td>إجمالي الإيرادات</td>
+            <td>$3,050</td>
+            <td>$4,900</td>
+            <td>$5,950</td>
+            <td>$7,250</td>
+            <td class="pos">$21,150</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="fin-note">* الافتراض: 5 عملاء جدد/شهر للبرنامج، 4 جلسات وضوح/شهر، ورشتان جماعيتان في الربع الثاني والثالث والرابع</p>
+    </div>
+
+    <!-- OPTIMISTIC -->
+    <div class="fin-panel" id="tab-optimistic">
+      <div class="fin-cards">
+        <div class="fin-card">
+          <div class="fc-num">$42,000</div>
+          <div class="fc-lbl">إيرادات السنة الأولى</div>
+        </div>
+        <div class="fin-card">
+          <div class="fc-num">120+</div>
+          <div class="fc-lbl">عميل سنوياً</div>
+        </div>
+        <div class="fin-card">
+          <div class="fc-num">~10</div>
+          <div class="fc-lbl">عملاء جدد / شهر</div>
+        </div>
+      </div>
+      <table class="fin-table">
+        <thead>
+          <tr>
+            <th>البند</th>
+            <th>الربع الأول</th>
+            <th>الربع الثاني</th>
+            <th>الربع الثالث</th>
+            <th>الربع الرابع</th>
+            <th>المجموع السنوي</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>برامج التحول ($250)</td>
+            <td>$5,000</td>
+            <td>$7,500</td>
+            <td>$9,000</td>
+            <td>$10,500</td>
+            <td class="pos">$32,000</td>
+          </tr>
+          <tr>
+            <td>جلسات الوضوح</td>
+            <td>$1,000</td>
+            <td>$1,500</td>
+            <td>$2,000</td>
+            <td>$2,000</td>
+            <td class="pos">$6,500</td>
+          </tr>
+          <tr>
+            <td>منتجات رقمية</td>
+            <td>$200</td>
+            <td>$500</td>
+            <td>$800</td>
+            <td>$1,200</td>
+            <td class="pos">$2,700</td>
+          </tr>
+          <tr>
+            <td>ورشات وشراكات</td>
+            <td>$500</td>
+            <td>$1,000</td>
+            <td>$1,500</td>
+            <td>$2,500</td>
+            <td class="pos">$5,500</td>
+          </tr>
+          <tr class="total">
+            <td>إجمالي الإيرادات</td>
+            <td>$6,700</td>
+            <td>$10,500</td>
+            <td>$13,300</td>
+            <td>$16,200</td>
+            <td class="pos">$46,700</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="fin-note">* الافتراض: حضور إعلامي + شراكات مؤسسية + إطلاق مجموعة برامج جماعية + نمو قوي على LinkedIn</p>
+    </div>
+
+    <div class="assumption-grid reveal" style="margin-top:2rem;">
+      <div class="assumption-item">
+        <div class="a-label">سعر البرنامج الأساسي</div>
+        <div class="a-val">$250 / برنامج</div>
+      </div>
+      <div class="assumption-item">
+        <div class="a-label">هامش الربح (خدمات فردية)</div>
+        <div class="a-val">~85% (تكاليف منخفضة)</div>
+      </div>
+      <div class="assumption-item">
+        <div class="a-label">تكلفة اكتساب العميل</div>
+        <div class="a-val">عضوي عبر LinkedIn</div>
+      </div>
+      <div class="assumption-item">
+        <div class="a-label">معدل التحويل المستهدف</div>
+        <div class="a-val">5–10% من المتابعين</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIQUE VALUE -->
+<section id="unique" style="background:var(--cream);">
+  <div class="container">
+    <div class="section-label reveal">الميزة الفريدة</div>
+    <h2 class="section-title reveal">لماذا مساحة وعي تحديداً؟</h2>
+    <p class="section-sub reveal">الوحيدة التي تحوّل المعرفة النفسية العلمية إلى أدوات فهم ذاتي عملية — بالعربية — موجّهة لمن يريد أن يتحرك لا فقط أن يشعر بتحسن.</p>
+    <div class="unique-grid reveal">
+      <div class="unique-card">
+        <div class="unique-icon">🧬</div>
+        <h4>ثنائية لا يمتلكها أحد</h4>
+        <p>PharmD يفهم بيولوجيا الدماغ + علم نفس إكلينيكي يفهم الأنماط السلوكية = تشخيص حقيقي لا توصيف عام.</p>
+      </div>
+      <div class="unique-card">
+        <div class="unique-icon">🎯</div>
+        <h4>تخصص في المشكلة ذاتها</h4>
+        <p>لا تتحدث عن النجاح — بل عن ما الذي يوقف الشخص رغم أنه يريد النجاح. فجوة لم يملأها أحد بالعربية.</p>
+      </div>
+      <div class="unique-card">
+        <div class="unique-icon">🔬</div>
+        <h4>علمي ومبسّط في آن</h4>
+        <p>تحوّل علم النفس العصبي والـ CBT إلى أدوات يفهمها الشخص العادي ويطبّقها فوراً.</p>
+      </div>
+      <div class="unique-card">
+        <div class="unique-icon">🌍</div>
+        <h4>عربي بالكامل وأصيل</h4>
+        <p>محتوى يخاطب الواقع والثقافة العربية — لا ترجمة ولا تكيّف مستعار، بل صوت أصيل من المنطقة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vision" id="vision">
+  <div class="container">
+    <div class="section-label reveal">الرؤية والتوسع</div>
+    <h2 class="section-title reveal">من عمّان إلى المنطقة العربية</h2>
+    <p class="section-sub reveal">خارطة طريق واضحة على ثلاث مراحل نحو المنصة التشخيصية الأولى بالعربية.</p>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-dot">١</div>
+        <div class="tl-content">
+          <div class="tl-period">الآن — 6 أشهر</div>
+          <h4>بناء القاعدة وإثبات النموذج</h4>
+          <p>الوصول لـ 100 عميل، تثبيت البرنامج والجلسة الفردية، بناء مكتبة منتجات رقمية تشخيصية، تعزيز الحضور على LinkedIn، إطلاق النشرة البريدية بشكل منتظم.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">٢</div>
+        <div class="tl-content">
+          <div class="tl-period">6 — 18 شهر</div>
+          <h4>التوسع وبناء الاعتراف</h4>
+          <p>إطلاق برامج جماعية صغيرة، شراكات مع شركات لبرامج صحة الموظفين النفسية، حضور إعلامي عربي كخبيرة، تعزيز النشرة البريدية كمصدر إيرادات إضافي.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">٣</div>
+        <div class="tl-content">
+          <div class="tl-period">18 — 36 شهر</div>
+          <h4>المنصة الرقمية — أول منصة من نوعها</h4>
+          <p>منصة أدوات تشخيص ذاتي رقمية بالعربية، كورسات متخصصة، توسع إقليمي يغطي دول الخليج والشام ومصر والمغرب العربي.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder-section" id="founder">
+  <div class="container">
+    <div class="section-label reveal" style="color:var(--sage-light);">المؤسسة</div>
+    <h2 class="section-title reveal">هديل سامي</h2>
+    <div class="founder-grid reveal">
+      <div class="founder-avatar">هـ</div>
+      <div class="founder-bio">
+        <p>
+          خريجة دكتور صيدلة وطالبة ماجستير علم النفس الإكلينيكي. بدأت رحلتها من خلال نشر محتوى نفسي على LinkedIn، وخلال عملها مع مئات الأشخاص لاحظت المشكلة المتكررة: الناس لديهم أهداف وخطط وأدوات، لكنهم لا يستطيعون التنفيذ أو الاستمرار.
+          <br/><br/>
+          حصلت على Rising Inspirer Award. أطلقت أكثر من 10 ورشات حضرها +500 شخص، ونشرت أكثر من 10 منتجات رقمية، وعملت مع +50 عميل فردي.
+        </p>
+        <div class="founder-tags">
+          <span class="founder-tag green">PharmD</span>
+          <span class="founder-tag green">علم نفس إكلينيكي</span>
+          <span class="founder-tag">CBT</span>
+          <span class="founder-tag">علم النفس العصبي</span>
+          <span class="founder-tag">الوعي الذاتي</span>
+          <span class="founder-tag">Rising Inspirer Award</span>
+          <a href="https://www.linkedin.com/in/hadeel-sami" target="_blank" rel="noopener" class="founder-tag" style="text-decoration:none; cursor:pointer;">🔗 LinkedIn</a>
+          <a href="https://hadeel-sami.zaher.io/" target="_blank" rel="noopener" class="founder-tag" style="text-decoration:none; cursor:pointer;">🌐 الموقع الإلكتروني</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="section-label" style="justify-content:center; margin-bottom:1rem;">ابدأ رحلتك</div>
+    <h2 class="section-title reveal" style="max-width:600px; margin:0 auto 1rem;">هل أنت مستعد لتفهم ما الذي يوقفك؟</h2>
+    <p class="section-sub reveal" style="margin:0 auto 2.5rem;">لا تحتاج إلى المزيد من المحتوى. تحتاج إلى أن تفهم نفسك.</p>
+    <div class="cta-buttons reveal">
+      <a href="https://hadeel-sami.zaher.io/product/self-awareness-session" class="btn-primary" target="_blank" rel="noopener">احجز جلسة وضوح</a>
+      <a href="https://hadeel-sami.zaher.io/product/change-start-program" class="btn-ghost" target="_blank" rel="noopener">اعرف أكثر عن البرنامج</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 مساحة وعي — هديل سامي &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/hadeel-sami" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp; <a href="https://hadeel-sami.zaher.io/" target="_blank" rel="noopener">الموقع الإلكتروني</a> &nbsp;|&nbsp; <a href="https://hadeel-sami.zaher.io/product/self-awareness-session" target="_blank" rel="noopener">احجز جلسة</a></p>
+</footer>
+
+<script>
+  // Tab switching
+  function switchTab(tab) {
+    document.querySelectorAll('.fin-tab').forEach((t, i) => {
+      t.classList.toggle('active', ['conservative','base','optimistic'][i] === tab);
+    });
+    document.querySelectorAll('.fin-panel').forEach(p => {
+      p.classList.toggle('active', p.id === 'tab-' + tab);
+    });
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        // Stagger children of same parent
+        const siblings = [...e.target.parentElement.querySelectorAll('.reveal')];
+        const idx = siblings.indexOf(e.target);
+        e.target.style.transitionDelay = (idx * 0.07) + 's';
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => obs.observe(r));
+</script>
+</body>
+</html>
